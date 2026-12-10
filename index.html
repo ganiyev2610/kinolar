@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinoteatr &amp; Retro Kino — Qorong‘u Zal</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Art-Deco & Cinema Display), Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0c0b0f',
+            charcoal: '#15131a',
+            theater: '#1d1924',
+            marquee: '#f5b942',
+            marqueeDim: '#b88624',
+            curtain: '#c83232',
+            curtainDark: '#8f1e1e',
+            cinemaCream: '#f6f2e9',
+            cinemaMuted: '#b8b0a2',
+          },
+          boxShadow: {
+            'marquee': '0 0 36px rgba(245, 185, 66, 0.14)',
+            'curtain': '0 14px 36px -10px rgba(200, 50, 50, 0.35)',
+            'cinemaCard': '0 18px 42px -16px rgba(0, 0, 0, 0.75)',
+            'drawer': '-18px 0 54px rgba(0, 0, 0, 0.78)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0c0b0f;
+      color: #f6f2e9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-cinema {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Art-deco cinema theater background & subtle film strip border texture */
+    .cinema-hall-bg {
+      background-color: #0c0b0f;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(200, 50, 50, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 16%, rgba(245, 185, 66, 0.11), transparent 40%),
+        linear-gradient(180deg, rgba(12, 11, 15, 0.96) 0%, rgba(21, 19, 26, 0.99) 100%);
+    }
+
+    .art-deco-frame {
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.08), 0 18px 42px -16px rgba(0, 0, 0, 0.75);
+    }
+
+    .marquee-bulb {
+      box-shadow: 0 0 8px rgba(245, 185, 66, 0.75);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0b0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2638;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f5b942;
+    }
+
+    .cinema-backdrop {
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+  </style>
+</head>
+<body class="cinema-hall-bg min-h-screen text-cinemaCream antialiased selection:bg-marquee/25 selection:text-marquee">
+
+  <!-- Top Cinema Marquee Header -->
+  <header class="sticky top-0 z-30 border-b border-marquee/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-marquee/40 bg-gradient-to-br from-curtain/35 via-charcoal to-marquee/15 shadow-marquee transition group-hover:border-marquee">
+          <!-- Custom Cinema Film Reel SVG -->
+          <svg class="h-6 w-6 text-marquee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" class="fill-marquee/30" />
+            <circle cx="12" cy="7.5" r="1" />
+            <circle cx="12" cy="16.5" r="1" />
+            <circle cx="7.5" cy="12" r="1" />
+            <circle cx="16.5" cy="12" r="1" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-cinema block text-xl font-bold leading-none tracking-wide text-cinemaCream sm:text-2xl">
+            Kinoteatr &amp; Retro Kino
+          </span>
+          <span class="mt-0.5 block font-mono text-[10px] font-semibold tracking-widest text-marquee uppercase">
+            Qorong‘u Zal • 35mm &amp; Klassika
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Jump Links -->
+      <nav aria-label="Asosiy bo‘limlar" class="hidden items-center gap-7 text-sm font-medium text-cinemaMuted md:flex">
+        <a href="#filmlar" class="transition hover:text-marquee">Filmlar</a>
+        <a href="#seanslar" class="transition hover:text-marquee">Seanslar</a>
+        <a href="#chiptalar" class="transition hover:text-marquee">Chiptalar</a>
+      </nav>
+
+      <!-- Right Controls: Currency Switch + Live "Chiptalarim" Ticket Bag Button -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div role="group" aria-label="Valyuta birligi" class="flex items-center rounded-xl border border-marquee/25 bg-charcoal p-0.5 font-mono text-xs font-semibold">
+          <button
+            type="button"
+            data-currency="UZS"
+            class="currency-btn rounded-lg px-2.5 py-1 transition"
+          >
+            UZS
+          </button>
+          <button
+            type="button"
+            data-currency="USD"
+            class="currency-btn rounded-lg px-2.5 py-1 transition"
+          >
+            USD
+          </button>
+        </div>
+
+        <button
+          id="openTicketBagBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-2xl border border-marquee/40 bg-gradient-to-r from-curtain to-curtainDark px-4 py-2 text-xs font-semibold text-cinemaCream shadow-curtain transition hover:brightness-110 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-marquee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+            <path d="M13 5v2" />
+            <path d="M13 17v2" />
+            <path d="M13 11v2" />
+          </svg>
+          <span>Chiptalarim</span>
+          <span
+            id="ticketBagCountBadge"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-marquee px-1.5 font-mono text-[11px] font-bold text-obsidian"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="flex items-center justify-around border-t border-marquee/15 bg-charcoal/90 px-2 py-1.5 text-xs font-semibold text-cinemaMuted md:hidden">
+      <a href="#filmlar" class="rounded-lg px-3 py-1 hover:bg-theater hover:text-marquee">Filmlar</a>
+      <a href="#seanslar" class="rounded-lg px-3 py-1 hover:bg-theater hover:text-marquee">Seanslar</a>
+      <a href="#chiptalar" class="rounded-lg px-3 py-1 hover:bg-theater hover:text-marquee">Chiptalar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Classic Spotlight + Quick Format Pills + Live "Bugungi Seans" Slot Selector -->
+    <section id="bosh-sahifa" class="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-14 lg:pb-16">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+
+        <!-- Left Hero Narrative, Format Pills & Bugungi Seans Time Selector (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-marquee/35 bg-charcoal px-3.5 py-1.5 text-xs font-semibold text-marquee">
+            <span class="marquee-bulb h-2 w-2 rounded-full bg-marquee"></span>
+            <span>Baxmal pardalar • Tiniq 35mm tasvir • Jonli zal atmosferasi</span>
+          </div>
+
+          <h1 class="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-cinemaCream sm:text-5xl lg:text-6xl">
+            Qorong‘u zalda <span class="text-marquee italic">unutilmas</span> kinolar sadolari
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-cinemaMuted sm:text-lg">
+            <strong>Kinoteatr &amp; Retro Kino — Qorong‘u Zal</strong>ga xush kelibsiz. Bu yerda har bir kadr chuqur ma’no, har bir seans esa alohida kechinma bag‘ishlaydi. Sevimli filmingizni tanlang, qator va o‘rindiqni belgilang va kechki seansga joy oling.
+          </p>
+
+          <!-- Quick Format / Genre Pills -->
+          <div class="mt-7">
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-cinemaMuted">
+              Format va yo‘nalish bo‘yicha tezkor tanlov:
+            </span>
+            <div id="heroFormatPills" class="mt-2.5 flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Live "Bugungi Seans" Time-Slot Selector -->
+          <div id="seanslar" class="mt-7 rounded-3xl border border-marquee/25 bg-charcoal/95 p-5 shadow-cinemaCard sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+              <div>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-marquee">
+                  Bugungi Seans jadvali
+                </span>
+                <h2 class="mt-0.5 text-xl font-bold text-cinemaCream sm:text-2xl">
+                  Vaqt bo‘yicha tavsiya etiladigan namoyishlar
+                </h2>
+              </div>
+              <span id="selectedSlotIndicator" class="rounded-xl border border-curtain/40 bg-curtain/20 px-3 py-1 font-mono text-xs font-semibold text-cinemaCream">
+                19:45 seans
+              </span>
+            </div>
+
+            <!-- Time Slot Buttons: 17:30, 19:45, 21:30, 23:15 -->
+            <div id="timeSlotButtonsRow" class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Recommended Films for Chosen Time Slot -->
+            <div id="recommendedSlotFilms" class="mt-4 space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Featured Classic Film Spotlight Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="art-deco-frame relative overflow-hidden rounded-3xl bg-gradient-to-b from-theater via-charcoal to-obsidian p-5 sm:p-6">
+            <!-- Marquee Top Strip -->
+            <div class="flex items-center justify-between border-b border-marquee/20 pb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="marquee-bulb h-2.5 w-2.5 rounded-full bg-marquee"></span>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-marquee">
+                  Kechki afisha • Spotlight
+                </span>
+              </div>
+
+              <!-- Quick Spotlight Switcher -->
+              <div id="spotlightSwitcher" class="flex items-center gap-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Custom Art-Deco SVG Film Poster Artwork -->
+            <div id="spotlightPosterContainer" class="mt-4 overflow-hidden rounded-2xl border border-marquee/25">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="mt-4 flex items-start justify-between gap-3">
+              <div>
+                <span id="spotlightMetaLine" class="font-mono text-xs text-marquee">
+                  Drama • 1974 • 118 daq • Zal I
+                </span>
+                <h2 id="spotlightTitle" class="mt-1 text-2xl font-bold text-cinemaCream sm:text-3xl">
+                  Tungi Poyezd
+                </h2>
+              </div>
+              <div class="text-right font-mono">
+                <div id="spotlightRating" class="text-sm font-bold text-marquee">★ 4.9</div>
+                <div id="spotlightPrice" class="mt-0.5 text-xs text-cinemaMuted">38,000 so‘m</div>
+              </div>
+            </div>
+
+            <p id="spotlightQuote" class="mt-3 rounded-2xl border-l-2 border-curtain bg-obsidian/70 p-3.5 text-sm italic leading-relaxed text-cinemaCream/90">
+              “Tungi poezd oynasidan ko‘ringan har bir chiroq — noma’lum shaharlar va tugallanmagan suhbatlar haqidagi sokin xotira.”
+            </p>
+
+            <div class="mt-5 flex items-center gap-3">
+              <button
+                id="spotlightBookSeatBtn"
+                type="button"
+                class="flex-1 rounded-2xl bg-gradient-to-r from-curtain to-curtainDark px-4 py-3 text-xs font-semibold text-cinemaCream shadow-curtain transition hover:brightness-110 sm:text-sm"
+              >
+                Joy va seans tanlash
+              </button>
+              <button
+                id="spotlightNextBtn"
+                type="button"
+                class="rounded-2xl border border-marquee/35 bg-obsidian/80 px-4 py-3 text-xs font-semibold text-marquee transition hover:bg-marquee/15 sm:text-sm"
+              >
+                Keyingisi →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Filterable & Searchable 6-Film Catalog ("Filmlar") -->
+    <section id="filmlar" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-marquee">
+            Afisha va repertuar
+          </span>
+          <h2 class="mt-1 text-3xl font-bold text-cinemaCream sm:text-4xl">
+            Tanlangan Filmlar Katalogi
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-cinemaMuted sm:text-base">
+            Janr yoki format bo‘yicha saralang, film nomiga ko‘ra qidiring yoki kartaga bosib syujet, operatorlik ishi va o‘rindiq tanlash oynasini oching.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full md:w-80">
+          <label for="filmSearchInput" class="sr-only">Film nomi, rejissyor yoki janr qidirish</label>
+          <div class="relative">
+            <input
+              id="filmSearchInput"
+              type="text"
+              placeholder="Film nomi yoki janrni yozing..."
+              class="w-full rounded-2xl border border-white/15 bg-charcoal py-2.5 pl-10 pr-4 text-sm text-cinemaCream placeholder-cinemaMuted/60 focus:border-marquee focus:outline-none"
+            />
+            <svg class="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-cinemaMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills Bar -->
+      <div id="catalogFilterBar" class="mt-7 flex flex-wrap gap-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 6 Curated Films Grid -->
+      <div id="filmsCatalogGrid" class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyFilmsBox" class="mt-8 hidden rounded-3xl border border-white/10 bg-charcoal p-10 text-center">
+        <p class="font-cinema text-2xl font-bold text-cinemaCream">
+          Mos film topilmadi
+        </p>
+        <p class="mt-1 text-sm text-cinemaMuted">
+          Boshqa so‘z bilan qidiring yoki “Hammasi” filtriga qayting.
+        </p>
+        <button
+          id="resetFilmFiltersBtn"
+          type="button"
+          class="mt-4 rounded-xl border border-marquee/40 bg-marquee/15 px-4 py-2 text-xs font-semibold text-marquee hover:bg-marquee/25"
+        >
+          Filtrlarni tiklash
+        </button>
+      </div>
+    </section>
+
+    <!-- "Kino Kayfiyati & Tavsiyalar" Mood Cards Section -->
+    <section class="border-y border-white/10 bg-charcoal/70 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-curtain">
+            Kayfiyatga mos tanlov
+          </span>
+          <h2 class="mt-1 text-3xl font-bold text-cinemaCream sm:text-4xl">
+            Kino Kayfiyati &amp; Tavsiyalar
+          </h2>
+          <p class="mt-2 text-sm text-cinemaMuted sm:text-base">
+            Bugungi ruhiy holatingizga mos muhitni tanlang — har bir kartochka sizga eng mos filmni ko‘rsatadi va bir bosishda chipta tanlashga olib boradi.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Mood 1: Chuqur drama -->
+          <article class="flex flex-col justify-between rounded-3xl border border-white/10 bg-obsidian/90 p-6 shadow-cinemaCard transition hover:-translate-y-1 hover:border-curtain/60">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-curtain/35 bg-curtain/15 text-lg text-curtain">
+                  🎭
+                </span>
+                <span class="rounded-full bg-curtain/15 px-3 py-1 font-mono text-xs font-semibold text-cinemaCream">
+                  Chuqur drama
+                </span>
+              </div>
+              <h3 class="mt-5 text-2xl font-bold text-cinemaCream">
+                Inson ruhiyati va sukut
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-cinemaMuted">
+                Uzoq sukunatlar, nozik dialoglar va hayotiy qarorlar aks etgan ta’sirchan dramatik asarlar. Kechki sokin mushohada uchun eng mos tanlov.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+              <span class="text-xs font-medium text-marquee">Tavsiya: Tungi Poyezd</span>
+              <button
+                type="button"
+                data-mood-film="tungi-poyezd"
+                class="mood-recommend-btn rounded-xl bg-curtain px-3.5 py-2 text-xs font-semibold text-cinemaCream transition hover:bg-curtainDark"
+              >
+                Joy tanlash →
+              </button>
+            </div>
+          </article>
+
+          <!-- Mood 2: Retro sirli kecha -->
+          <article class="flex flex-col justify-between rounded-3xl border border-marquee/25 bg-obsidian/90 p-6 shadow-cinemaCard transition hover:-translate-y-1 hover:border-marquee/60">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-marquee/35 bg-marquee/15 text-lg text-marquee">
+                  🕰️
+                </span>
+                <span class="rounded-full bg-marquee/15 px-3 py-1 font-mono text-xs font-semibold text-marquee">
+                  Retro sirli kecha
+                </span>
+              </div>
+              <h3 class="mt-5 text-2xl font-bold text-cinemaCream">
+                Soyalar, vaqt va sirli izlar
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-cinemaMuted">
+                Kino tarixining oltin davriga xos yorug‘-soya kontrasti, sirli topishmoqlar va 35mm plyonkaning o‘ziga xos donador nafisligi.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+              <span class="text-xs font-medium text-marquee">Tavsiya: Qum Soati</span>
+              <button
+                type="button"
+                data-mood-film="qum-soati"
+                class="mood-recommend-btn rounded-xl border border-marquee/40 bg-marquee/15 px-3.5 py-2 text-xs font-semibold text-marquee transition hover:bg-marquee hover:text-obsidian"
+              >
+                Joy tanlash →
+              </button>
+            </div>
+          </article>
+
+          <!-- Mood 3: Yengil dam olish -->
+          <article class="flex flex-col justify-between rounded-3xl border border-white/10 bg-obsidian/90 p-6 shadow-cinemaCard transition hover:-translate-y-1 hover:border-marquee/45">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-charcoal text-lg text-cinemaCream">
+                  🌧️
+                </span>
+                <span class="rounded-full bg-charcoal px-3 py-1 font-mono text-xs font-semibold text-cinemaMuted">
+                  Yengil dam olish
+                </span>
+              </div>
+              <h3 class="mt-5 text-2xl font-bold text-cinemaCream">
+                Yomg‘irli shahar va iliq nafas
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-cinemaMuted">
+                Kundalik charchoqni chiqaradigan, go‘zal kadrlar va muloyim ritmga ega filmlar. Do‘stlar bilan yoki yolg‘iz maroqli kecha o‘tkazish uchun.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+              <span class="text-xs font-medium text-marquee">Tavsiya: Yomg‘irli Shahar</span>
+              <button
+                type="button"
+                data-mood-film="yomgirli-shahar"
+                class="mood-recommend-btn rounded-xl border border-marquee/40 bg-marquee/15 px-3.5 py-2 text-xs font-semibold text-marquee transition hover:bg-marquee hover:text-obsidian"
+              >
+                Joy tanlash →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tickets Summary Anchor ("Chiptalar") -->
+    <section id="chiptalar" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="art-deco-frame flex flex-col items-start justify-between gap-6 rounded-3xl bg-charcoal p-6 sm:p-8 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-marquee">
+            Kassa va o‘rindiqlar
+          </span>
+          <h2 class="mt-1 text-2xl font-bold text-cinemaCream sm:text-4xl">
+            Tanlangan chiptalaringizni ko‘ring va bron qiling
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-cinemaMuted sm:text-base">
+            Seans vaqti, qator va o‘rindiqlaringiz “Chiptalarim” panelida jamlanadi. Soni o‘zgartirish, ortiqcha chiptani olib tashlash yoki bronni tasdiqlash bir zumda amalga oshiriladi.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <div class="rounded-2xl border border-white/10 bg-obsidian px-4 py-2.5">
+            <div class="text-[11px] text-cinemaMuted">Jami chiptalar</div>
+            <div id="sectionTicketsCount" class="font-mono text-base font-bold text-marquee">0 ta</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-obsidian px-4 py-2.5">
+            <div class="text-[11px] text-cinemaMuted">Jami summa</div>
+            <div id="sectionTicketsTotal" class="font-mono text-base font-bold text-cinemaCream">0 so‘m</div>
+          </div>
+          <button
+            id="openBagFromSectionBtn"
+            type="button"
+            class="rounded-2xl bg-gradient-to-r from-curtain to-curtainDark px-5 py-3.5 text-sm font-semibold text-cinemaCream shadow-curtain transition hover:brightness-110"
+          >
+            Chiptalarimni ochish →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Cinema Footer -->
+  <footer class="border-t border-marquee/20 bg-obsidian text-cinemaMuted">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="font-cinema text-2xl font-bold text-cinemaCream">
+            Kinoteatr &amp; Retro Kino — Qorong‘u Zal
+          </div>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-cinemaMuted">
+            Klassik kino madaniyati, 35mm plyonka nafisligi va sokin zal muhiti. Har bir seansdan 20 daqiqa oldin zal eshiklari ochiladi.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-cinema text-lg font-bold text-marquee">
+            Manzil va ish vaqti
+          </h3>
+          <div class="mt-3 space-y-1.5 text-sm text-cinemaCream/85">
+            <p>Mustaqillik ko‘chasi, 48-uy, Markaziy bino<br />Andijon shahri, O‘zbekiston</p>
+            <p class="font-mono text-xs text-marquee">Kassa &amp; Seanslar: Har kuni 16:30 – 00:30</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col justify-between">
+          <div>
+            <h3 class="font-cinema text-lg font-bold text-marquee">
+              Sozlamalar
+            </h3>
+            <p class="mt-1 text-xs text-cinemaMuted">
+              Tanlangan chiptalar, filtrlar va vaqt oralig‘ini boshlang‘ich holatga qaytaring.
+            </p>
+          </div>
+          <button
+            id="footerResetCinemaBtn"
+            type="button"
+            class="mt-4 w-fit rounded-xl border border-marquee/35 bg-charcoal px-4 py-2 text-xs font-semibold text-marquee transition hover:bg-marquee hover:text-obsidian"
+          >
+            Zalni tiklash
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-cinemaMuted/75 sm:flex-row">
+        <p>© <span id="footerYear">2026</span> Kinoteatr &amp; Retro Kino — Qorong‘u Zal.</p>
+        <p>35mm &amp; Klassik Kino Repertuari</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE FILM & SEAT DETAIL MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="filmDetailModal"
+    class="cinema-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="filmModalTitle"
+  >
+    <div class="art-deco-frame relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-charcoal p-6 sm:p-7">
+      <button
+        id="closeFilmModalBtn"
+        type="button"
+        aria-label="Oynani yopish"
+        class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-obsidian text-cinemaCream transition hover:border-marquee hover:text-marquee"
+      >
+        ✕
+      </button>
+
+      <!-- Poster Strip -->
+      <div id="filmModalPoster" class="overflow-hidden rounded-2xl border border-marquee/25">
+        <!-- Populated via JS -->
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="filmModalGenreBadge" class="rounded-full bg-curtain/20 px-3 py-1 font-mono text-xs font-semibold text-cinemaCream border border-curtain/40">
+            Janr
+          </span>
+          <span id="filmModalFormatBadge" class="rounded-full bg-marquee/15 px-3 py-1 font-mono text-xs font-semibold text-marquee border border-marquee/30">
+            Format
+          </span>
+        </div>
+        <span id="filmModalMetaRight" class="font-mono text-xs text-cinemaMuted">
+          1974 • 118 daq • ★ 4.9
+        </span>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h3 id="filmModalTitle" class="text-3xl font-bold text-cinemaCream sm:text-4xl">
+            Film nomi
+          </h3>
+          <p id="filmModalHall" class="mt-0.5 text-sm font-medium text-marquee">
+            Zal I • Baxmal kreslolar
+          </p>
+        </div>
+        <div id="filmModalPrice" class="font-mono text-lg font-bold text-marquee">
+          38,000 so‘m
+        </div>
+      </div>
+
+      <!-- Synopsis -->
+      <p id="filmModalSynopsis" class="mt-3.5 text-sm leading-relaxed text-cinemaCream/90 sm:text-base">
+        Syujet tavsifi
+      </p>
+
+      <!-- Director & Cinematography Notes -->
+      <div class="mt-4 rounded-2xl border border-white/10 bg-obsidian/80 p-4">
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-marquee">
+          Rejissyor va operatorlik qaydnomasi
+        </h4>
+        <p id="filmModalCinematography" class="mt-1.5 text-sm leading-relaxed text-cinemaMuted">
+          Operatorlik izohi
+        </p>
+      </div>
+
+      <!-- Showtime Picker -->
+      <div class="mt-5">
+        <span class="block font-mono text-xs font-bold uppercase tracking-wider text-cinemaMuted">
+          1. Seans vaqtini tanlang
+        </span>
+        <div id="modalShowtimeButtons" class="mt-2.5 flex flex-wrap gap-2">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Row & Seat Picker -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cinemaMuted">
+            2. Qator va o‘rindiqni tanlang
+          </span>
+          <span id="selectedSeatSummary" class="font-mono text-xs font-semibold text-marquee">
+            Tanlangan joy: C-04
+          </span>
+        </div>
+
+        <!-- Cinema Screen Indicator -->
+        <div class="mt-3 mb-3 rounded-xl border border-marquee/25 bg-gradient-to-r from-transparent via-marquee/20 to-transparent py-1.5 text-center font-mono text-[10px] font-bold tracking-widest text-marquee uppercase">
+          ▲ KINO EKRANI ▲
+        </div>
+
+        <div id="seatGridContainer" class="space-y-2 rounded-2xl border border-white/10 bg-obsidian/85 p-3.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5">
+        <button
+          id="closeFilmModalFooterBtn"
+          type="button"
+          class="rounded-2xl border border-white/15 bg-obsidian px-4 py-2.5 text-sm font-semibold text-cinemaMuted transition hover:text-cinemaCream"
+        >
+          Yopish
+        </button>
+        <button
+          id="modalAddTicketBtn"
+          type="button"
+          class="rounded-2xl bg-gradient-to-r from-curtain to-curtainDark px-5 py-2.5 text-sm font-semibold text-cinemaCream shadow-curtain transition hover:brightness-110"
+        >
+          + Chiptalarim paketiga qo‘shish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- "CHIPTALARIM" SLIDE-OVER TICKET BAG DRAWER                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="ticketBagDrawerOverlay"
+    class="cinema-backdrop fixed inset-0 z-50 hidden justify-end bg-obsidian/75"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ticketBagTitle"
+  >
+    <aside class="flex h-full w-full max-w-md flex-col justify-between border-l border-marquee/25 bg-charcoal p-6 shadow-drawer">
+      <!-- Top Header -->
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-marquee">
+            Kassa savati
+          </span>
+          <h3 id="ticketBagTitle" class="text-2xl font-bold text-cinemaCream sm:text-3xl">
+            Chiptalarim
+          </h3>
+        </div>
+        <button
+          id="closeTicketBagBtn"
+          type="button"
+          aria-label="Panelni yopish"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-obsidian text-cinemaCream transition hover:border-marquee hover:text-marquee"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Tickets List -->
+      <div id="ticketBagListContainer" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Booking Confirmation Banner -->
+      <div
+        id="bookingConfirmedBanner"
+        class="mb-3 hidden rounded-2xl border border-marquee/40 bg-marquee/15 p-3.5 text-xs leading-relaxed text-cinemaCream"
+      >
+        <!-- Populated on confirm -->
+      </div>
+
+      <!-- Totals & Checkout Actions -->
+      <div class="border-t border-white/10 pt-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cinemaMuted">
+            <span>Chiptalar soni</span>
+            <span id="bagTotalTicketsCount" class="font-mono font-semibold text-cinemaCream">0 ta</span>
+          </div>
+          <div class="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-cinemaCream">
+            <span>Jami to‘lov</span>
+            <span id="bagTotalAmountText" class="font-mono text-lg text-marquee">0 so‘m</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-2.5">
+          <button
+            id="clearTicketBagBtn"
+            type="button"
+            class="rounded-2xl border border-white/15 bg-obsidian px-4 py-3 text-xs font-semibold text-cinemaMuted transition hover:text-cinemaCream sm:text-sm"
+          >
+            Tozalash
+          </button>
+          <button
+            id="confirmTicketsBookingBtn"
+            type="button"
+            class="flex-1 rounded-2xl bg-gradient-to-r from-curtain to-curtainDark px-5 py-3 text-xs font-semibold text-cinemaCream shadow-curtain transition hover:brightness-110 sm:text-sm"
+          >
+            Bronni tasdiqlash
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Subtle Notification Toast -->
+  <div
+    id="cinemaToast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[60] hidden -translate-x-1/2 rounded-2xl border border-marquee/40 bg-charcoal px-5 py-3 text-xs font-semibold text-cinemaCream shadow-cinemaCard sm:text-sm"
+  >
+    <span id="cinemaToastText">Yangilandi</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * KINOTEATR & RETRO KINO — QORONG‘U ZAL
+     * Afisha, seans jadvali, o'rindiq tanlash modali va "Chiptalarim" kassa paneli
+     * =========================================================================
+     */
+
+    const USD_RATE = 12800;
+
+    const FORMAT_FILTERS = [
+      'Hammasi',
+      '35mm Kino',
+      'Klassika',
+      'Ilmiy-fantastika',
+      'Drama'
+    ];
+
+    const TIME_SLOTS = ['17:30', '19:45', '21:30', '23:15'];
+
+    const FILMS = [
+      {
+        id: 'tungi-poyezd',
+        title: 'Tungi Poyezd',
+        genre: 'Drama',
+        formatTag: '35mm Kino',
+        year: 1974,
+        duration: '118 daq',
+        hall: 'Zal I • Baxmal zal',
+        rating: '4.9',
+        priceUzs: 38000,
+        showtimes: ['17:30', '19:45', '21:30'],
+        mood: 'Chuqur drama',
+        accentPrimary: '#c83232',
+        accentSecondary: '#f5b942',
+        quote: '“Tungi poezd oynasidan ko‘ringan har bir chiroq — noma’lum shaharlar va tugallanmagan suhbatlar haqidagi sokin xotira.”',
+        synopsis: 'Kechki tezkor poyezd kupe’sida tasodifan yonma-yon tushib qolgan ikki begona yo‘lovchi bir tun davomida o‘z hayotidagi eng samimiy e’tiroflar bilan bo‘lishadi. Stansiyalar almashgan sayin suhbat ham chuqurlashib boradi.',
+        cinematography: '35mm plyonkada tushirilgan uzoq statik kadrlar, kupe chiroqlarining iliq oltin yog‘dusi va yomg‘irli oyna aksidan foydalanilgan nozik operatorlik ishi.'
+      },
+      {
+        id: 'qum-soati',
+        title: 'Qum Soati',
+        genre: 'Klassika',
+        formatTag: 'Klassika',
+        year: 1968,
+        duration: '126 daq',
+        hall: 'Zal II • Ar-Deko zal',
+        rating: '4.8',
+        priceUzs: 35000,
+        showtimes: ['17:30', '19:45', '23:15'],
+        mood: 'Retro sirli kecha',
+        accentPrimary: '#f5b942',
+        accentSecondary: '#c83232',
+        quote: '“Vaqt qum donasidek sirg‘alib tushar ekan, unutilgan maktublar qaytadan ovozga kiradi.”',
+        synopsis: 'Qadimiy soatsoz ustaxonasida topilgan sirli qum soati shahar tarixidagi bir kechaga bog‘liq unutilgan voqealarni yuzaga chiqaradi. Har bir daqiqa yangi jumboqni ochadi.',
+        cinematography: 'Kontrastli yorug‘-soya kompozitsiyalari, klassik vertikal kadrlar va soat mexanizmi ritmiga uyg‘unlashtirilgan montaj.'
+      },
+      {
+        id: 'yomgirli-shahar',
+        title: 'Yomg‘irli Shahar',
+        genre: 'Drama',
+        formatTag: '35mm Kino',
+        year: 2019,
+        duration: '112 daq',
+        hall: 'Zal I • Baxmal zal',
+        rating: '4.7',
+        priceUzs: 40000,
+        showtimes: ['17:30', '21:30', '23:15'],
+        mood: 'Yengil dam olish',
+        accentPrimary: '#3b82f6',
+        accentSecondary: '#f5b942',
+        quote: '“Yomg‘ir ko‘chalarni yuvib o‘tgach, neon chiroqlar asfaltda ikkinchi osmonni chizadi.”',
+        synopsis: 'Kuzgi yomg‘irlar ostida qolgan port shahrida kichik kitob do‘koni egasi va tashrif buyurgan musavvirning sokin do‘stligi shaharning o‘zgaruvchan fasllari fonida rivojlanadi.',
+        cinematography: 'Nam toshplitkali ko‘chalardagi aks-sadolar, yumshoq tabiiy yorug‘lik va mayin akustik saundtrek uyg‘unligi.'
+      },
+      {
+        id: 'sokin-sahna',
+        title: 'Sokin Sahna',
+        genre: 'Drama',
+        formatTag: 'Klassika',
+        year: 1982,
+        duration: '104 daq',
+        hall: 'Zal II • Ar-Deko zal',
+        rating: '4.8',
+        priceUzs: 34000,
+        showtimes: ['19:45', '21:30'],
+        mood: 'Chuqur drama',
+        accentPrimary: '#c83232',
+        accentSecondary: '#e2d9c8',
+        quote: '“Parda yopilgach ham sahnada aytilmay qolgan so‘zlar yangrab turadi.”',
+        synopsis: 'Kichik teatr truppasining so‘nggi spektakliga tayyorgarlik jarayonida aktyorlar va rejissyor o‘rtasidagi san’at, sadoqat va o‘zlik haqidagi nozik kechinmalar ochib beriladi.',
+        cinematography: 'Sahna proektorlarining keskin nurlari va parda ortidagi yarim qorong‘u burchaklar orqali yaratilgan kameraviy muhit.'
+      },
+      {
+        id: 'oltin-kamera',
+        title: 'Oltin Kamera',
+        genre: 'Ilmiy-fantastika',
+        formatTag: 'Ilmiy-fantastika',
+        year: 2024,
+        duration: '134 daq',
+        hall: 'Zal III • Katta ekran',
+        rating: '4.9',
+        priceUzs: 45000,
+        showtimes: ['17:30', '19:45', '21:30', '23:15'],
+        mood: 'Retro sirli kecha',
+        accentPrimary: '#f5b942',
+        accentSecondary: '#8b5cf6',
+        quote: '“Bu kamera kelajakni emas, hali ro‘y bermagan eng go‘zal lahzani muhrlaydi.”',
+        synopsis: 'Orbital rasadxonada ishlayotgan tadqiqotchi guruh retro optik linzali noyob kamerani topadi — u yorug‘lik to‘lqinlarini o‘zgacha tarzda o‘qib, vaqt qatlamlaridagi izohsiz signallarni aks ettiradi.',
+        cinematography: 'Anamorfik keng kadrlar, oltin-binafsha optik yorug‘lik halqalari va vazmin kosmik sukunat.'
+      },
+      {
+        id: 'shimol-shamoli',
+        title: 'Shimol Shamoli',
+        genre: 'Ilmiy-fantastika',
+        formatTag: 'Ilmiy-fantastika',
+        year: 2022,
+        duration: '121 daq',
+        hall: 'Zal III • Katta ekran',
+        rating: '4.6',
+        priceUzs: 42000,
+        showtimes: ['19:45', '23:15'],
+        mood: 'Yengil dam olish',
+        accentPrimary: '#14b8a6',
+        accentSecondary: '#f5b942',
+        quote: '“Qutb shamoli esganda, osmonning o‘zi rangli pardaga aylanadi.”',
+        synopsis: 'Shimoliy kenglikdagi meteorologiya stansiyasida qishni o‘tkazayotgan olimlar atmosfera hodisalarini kuzatar ekan, tabiat va texnologiya o‘rtasidagi nozik chegirani qayta anglaydilar.',
+        cinematography: 'Qorli kengliklar, muz kristallari va kechki osmonning moviy-tilla jilosini aks ettiruvchi keng formatli tasvir.'
+      }
+    ];
+
+    const SEAT_ROWS = ['A', 'B', 'C', 'D'];
+    const SEATS_PER_ROW = 6;
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const cinemaState = {
+      currency: 'UZS', // 'UZS' | 'USD'
+      selectedFilter: 'Hammasi',
+      searchQuery: '',
+      selectedTimeSlot: '19:45',
+      spotlightIndex: 0,
+      activeModalFilmId: null,
+      modalSelectedShowtime: '19:45',
+      modalSelectedSeat: 'C-04',
+      ticketBag: [
+        {
+          id: 'seed-1',
+          filmId: 'tungi-poyezd',
+          title: 'Tungi Poyezd',
+          hall: 'Zal I • Baxmal zal',
+          showtime: '19:45',
+          seat: 'B-03',
+          unitPriceUzs: 38000,
+          quantity: 1
+        }
+      ]
+    };
+
+    // =========================================================================
+    // FORMATTING & HELPERS
+    // =========================================================================
+    function formatTicketPrice(uzsAmount) {
+      const amount = Number(uzsAmount || 0);
+      if (cinemaState.currency === 'USD') {
+        const usd = (amount / USD_RATE).toFixed(2).replace(/\.00$/, '');
+        return `$${usd}`;
+      }
+      return `${amount.toLocaleString('uz-UZ')} so‘m`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeout = null;
+    function showCinemaToast(message) {
+      const toast = document.getElementById('cinemaToast');
+      const label = document.getElementById('cinemaToastText');
+      if (!toast || !label) return;
+      label.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // CUSTOM ART-DECO SVG FILM POSTER BUILDER
+    // =========================================================================
+    function buildFilmPosterSvg(film, heightClass = 'h-44') {
+      const c1 = film.accentPrimary || '#c83232';
+      const c2 = film.accentSecondary || '#f5b942';
+
+      return `
+        <svg viewBox="0 0 600 220" class="${heightClass} w-full block" role="img" aria-label="${escapeHtml(film.title)} afishasi">
+          <rect width="600" height="220" fill="#120f18" />
+          <circle cx="300" cy="110" r="82" fill="none" stroke="${c2}" stroke-opacity="0.35" stroke-width="1.5" />
+          <circle cx="300" cy="110" r="56" fill="none" stroke="${c1}" stroke-opacity="0.55" stroke-width="2" />
+          <polygon points="300,36 364,110 300,184 236,110" fill="none" stroke="${c2}" stroke-opacity="0.45" stroke-width="1.5" />
+          <line x1="0" y1="22" x2="600" y2="22" stroke="${c2}" stroke-opacity="0.25" stroke-width="1" />
+          <line x1="0" y1="198" x2="600" y2="198" stroke="${c2}" stroke-opacity="0.25" stroke-width="1" />
+          <text x="24" y="48" fill="${c2}" font-size="12" font-family="JetBrains Mono, monospace" letter-spacing="2">${escapeHtml(film.formatTag.toUpperCase())} • ${film.year}</text>
+          <text x="300" y="118" text-anchor="middle" fill="#f6f2e9" font-size="30" font-family="Cormorant Garamond, Georgia, serif" font-weight="700">${escapeHtml(film.title)}</text>
+          <text x="576" y="184" text-anchor="end" fill="#b8b0a2" font-size="12" font-family="JetBrains Mono, monospace">${escapeHtml(film.duration)}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // HERO FORMAT PILLS, SPOTLIGHT & "BUGUNGI SEANS" TIME SLOT SELECTOR
+    // =========================================================================
+    function renderHeroFormatPills() {
+      const wrap = document.getElementById('heroFormatPills');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      FORMAT_FILTERS.forEach(fmt => {
+        const active = cinemaState.selectedFilter === fmt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'rounded-xl border border-marquee bg-marquee px-3.5 py-1.5 text-xs font-bold text-obsidian shadow-marquee transition'
+          : 'rounded-xl border border-white/15 bg-charcoal px-3.5 py-1.5 text-xs font-semibold text-cinemaMuted transition hover:border-marquee/50 hover:text-cinemaCream';
+        btn.textContent = fmt;
+
+        btn.addEventListener('click', () => {
+          cinemaState.selectedFilter = fmt;
+          renderHeroFormatPills();
+          renderCatalogFilterBar();
+          renderFilmsCatalogGrid();
+        });
+
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSpotlightCard() {
+      const featuredIds = ['tungi-poyezd', 'qum-soati', 'yomgirli-shahar'];
+      const featuredList = featuredIds
+        .map(id => FILMS.find(f => f.id === id))
+        .filter(Boolean);
+
+      const currentFilm = featuredList[cinemaState.spotlightIndex % featuredList.length] || FILMS[0];
+
+      // Switcher dots/buttons
+      const switcher = document.getElementById('spotlightSwitcher');
+      if (switcher) {
+        switcher.innerHTML = '';
+        featuredList.forEach((f, idx) => {
+          const isCur = f.id === currentFilm.id;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = isCur
+            ? 'rounded-lg bg-marquee px-2 py-0.5 font-mono text-[10px] font-bold text-obsidian'
+            : 'rounded-lg bg-obsidian px-2 py-0.5 font-mono text-[10px] font-semibold text-cinemaMuted hover:text-cinemaCream';
+          b.textContent = `0${idx + 1}`;
+          b.addEventListener('click', () => {
+            cinemaState.spotlightIndex = idx;
+            renderSpotlightCard();
+          });
+          switcher.appendChild(b);
+        });
+      }
+
+      document.getElementById('spotlightPosterContainer').innerHTML = buildFilmPosterSvg(currentFilm, 'h-48');
+      document.getElementById('spotlightMetaLine').textContent =
+        `${currentFilm.genre} • ${currentFilm.year} • ${currentFilm.duration} • ${currentFilm.hall.split('•')[0].trim()}`;
+      document.getElementById('spotlightTitle').textContent = currentFilm.title;
+      document.getElementById('spotlightRating').textContent = `★ ${currentFilm.rating}`;
+      document.getElementById('spotlightPrice').textContent = formatTicketPrice(currentFilm.priceUzs);
+      document.getElementById('spotlightQuote').textContent = currentFilm.quote;
+    }
+
+    document.getElementById('spotlightNextBtn').addEventListener('click', () => {
+      cinemaState.spotlightIndex = (cinemaState.spotlightIndex + 1) % 3;
+      renderSpotlightCard();
+    });
+
+    document.getElementById('spotlightBookSeatBtn').addEventListener('click', () => {
+      const featuredIds = ['tungi-poyezd', 'qum-soati', 'yomgirli-shahar'];
+      const targetId = featuredIds[cinemaState.spotlightIndex % featuredIds.length] || 'tungi-poyezd';
+      openFilmDetailModal(targetId, cinemaState.selectedTimeSlot);
+    });
+
+    function renderTimeSlotsAndRecommendations() {
+      const slotsRow = document.getElementById('timeSlotButtonsRow');
+      const recContainer = document.getElementById('recommendedSlotFilms');
+      const indicator = document.getElementById('selectedSlotIndicator');
+      if (!slotsRow || !recContainer) return;
+
+      slotsRow.innerHTML = '';
+      TIME_SLOTS.forEach(slot => {
+        const isSelected = cinemaState.selectedTimeSlot === slot;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'rounded-2xl border border-marquee bg-marquee/20 px-3.5 py-2.5 font-mono text-sm font-bold text-marquee shadow-marquee transition'
+          : 'rounded-2xl border border-white/10 bg-obsidian/80 px-3.5 py-2.5 font-mono text-sm font-semibold text-cinemaMuted transition hover:border-marquee/40 hover:text-cinemaCream';
+        btn.textContent = slot;
+
+        btn.addEventListener('click', () => {
+          cinemaState.selectedTimeSlot = slot;
+          renderTimeSlotsAndRecommendations();
+        });
+
+        slotsRow.appendChild(btn);
+      });
+
+      if (indicator) {
+        indicator.textContent = `${cinemaState.selectedTimeSlot} seans`;
+      }
+
+      const matchingFilms = FILMS.filter(f => f.showtimes.includes(cinemaState.selectedTimeSlot));
+      recContainer.innerHTML = '';
+
+      matchingFilms.forEach(film => {
+        const row = document.createElement('div');
+        row.className =
+          'flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-obsidian/85 px-4 py-3 transition hover:border-marquee/35';
+
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 font-mono text-[11px] text-marquee">
+              <span>${escapeHtml(cinemaState.selectedTimeSlot)}</span>
+              <span>•</span>
+              <span class="text-cinemaMuted">${escapeHtml(film.hall)}</span>
+            </div>
+            <h3 class="mt-0.5 truncate text-lg font-bold text-cinemaCream">${escapeHtml(film.title)}</h3>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <span class="hidden font-mono text-xs font-semibold text-cinemaMuted sm:inline">${formatTicketPrice(film.priceUzs)}</span>
+            <button
+              type="button"
+              data-slot-select="${film.id}"
+              class="rounded-xl bg-curtain px-3.5 py-2 text-xs font-semibold text-cinemaCream transition hover:bg-curtainDark"
+            >
+              Joy olish
+            </button>
+          </div>
+        `;
+
+        row.querySelector('[data-slot-select]')?.addEventListener('click', () => {
+          openFilmDetailModal(film.id, cinemaState.selectedTimeSlot);
+        });
+
+        recContainer.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // FILTERABLE & SEARCHABLE 6-FILM CATALOG
+    // =========================================================================
+    function renderCatalogFilterBar() {
+      const bar = document.getElementById('catalogFilterBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+
+      FORMAT_FILTERS.forEach(fmt => {
+        const active = cinemaState.selectedFilter === fmt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'rounded-2xl bg-marquee px-4 py-2 text-xs font-bold text-obsidian transition sm:text-sm'
+          : 'rounded-2xl border border-white/15 bg-charcoal px-4 py-2 text-xs font-semibold text-cinemaMuted transition hover:border-marquee/50 hover:text-cinemaCream sm:text-sm';
+        btn.textContent = fmt;
+
+        btn.addEventListener('click', () => {
+          cinemaState.selectedFilter = fmt;
+          renderHeroFormatPills();
+          renderCatalogFilterBar();
+          renderFilmsCatalogGrid();
+        });
+
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredFilms() {
+      const q = cinemaState.searchQuery.trim().toLowerCase();
+      return FILMS.filter(film => {
+        const matchesFilter =
+          cinemaState.selectedFilter === 'Hammasi' ||
+          film.formatTag === cinemaState.selectedFilter ||
+          film.genre === cinemaState.selectedFilter;
+        if (!matchesFilter) return false;
+
+        if (!q) return true;
+        const haystack = [
+          film.title,
+          film.genre,
+          film.formatTag,
+          film.hall,
+          String(film.year),
+          film.synopsis,
+          film.cinematography
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function renderFilmsCatalogGrid() {
+      const grid = document.getElementById('filmsCatalogGrid');
+      const emptyBox = document.getElementById('emptyFilmsBox');
+      if (!grid || !emptyBox) return;
+
+      const list = getFilteredFilms();
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      list.forEach(film => {
+        const card = document.createElement('article');
+        card.className =
+          'flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-charcoal shadow-cinemaCard transition hover:-translate-y-1 hover:border-marquee/45';
+
+        card.innerHTML = `
+          <div>
+            <div class="cursor-pointer" data-open-film="${film.id}">
+              ${buildFilmPosterSvg(film, 'h-40')}
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-marquee/30 bg-marquee/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-marquee">
+                  ${escapeHtml(film.genre)} • ${escapeHtml(film.formatTag)}
+                </span>
+                <span class="font-mono text-xs font-bold text-marquee">★ ${escapeHtml(film.rating)}</span>
+              </div>
+
+              <h3
+                data-open-film="${film.id}"
+                class="mt-3 cursor-pointer text-2xl font-bold text-cinemaCream transition hover:text-marquee"
+              >
+                ${escapeHtml(film.title)}
+              </h3>
+
+              <div class="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-cinemaMuted">
+                <span>${film.year}</span>
+                <span>•</span>
+                <span>${escapeHtml(film.duration)}</span>
+                <span>•</span>
+                <span class="text-cinemaCream/85">${escapeHtml(film.hall.split('•')[0].trim())}</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-cinemaMuted">
+                ${escapeHtml(film.synopsis)}
+              </p>
+
+              <!-- Showtimes preview -->
+              <div class="mt-4 flex flex-wrap items-center gap-1.5">
+                ${film.showtimes
+                  .map(
+                    st =>
+                      `<span class="rounded-lg border border-white/10 bg-obsidian px-2.5 py-1 font-mono text-[11px] text-cinemaCream/90">${escapeHtml(st)}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2.5 border-t border-white/10 bg-obsidian/55 px-5 py-4 sm:px-6">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-cinemaMuted">Chipta narxi</div>
+              <div class="font-mono text-sm font-bold text-marquee">${formatTicketPrice(film.priceUzs)}</div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-open-film="${film.id}"
+                class="rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-xs font-semibold text-cinemaCream transition hover:border-marquee hover:text-marquee"
+              >
+                Batafsil
+              </button>
+              <button
+                type="button"
+                data-quick-ticket="${film.id}"
+                class="rounded-xl bg-curtain px-3.5 py-2 text-xs font-semibold text-cinemaCream transition hover:bg-curtainDark"
+              >
+                + Chipta
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-open-film]').forEach(el => {
+          el.addEventListener('click', () => openFilmDetailModal(film.id));
+        });
+
+        card.querySelector('[data-quick-ticket]')?.addEventListener('click', () => {
+          const defaultSlot = film.showtimes.includes(cinemaState.selectedTimeSlot)
+            ? cinemaState.selectedTimeSlot
+            : film.showtimes[0] || '19:45';
+          addTicketToBag(film, defaultSlot, 'C-04', 1);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE FILM & SEAT DETAIL MODAL
+    // =========================================================================
+    const filmDetailModal = document.getElementById('filmDetailModal');
+
+    function openFilmDetailModal(filmId, preferredSlot = null) {
+      const film = FILMS.find(f => f.id === filmId);
+      if (!film) return;
+
+      cinemaState.activeModalFilmId = film.id;
+      cinemaState.modalSelectedShowtime =
+        preferredSlot && film.showtimes.includes(preferredSlot)
+          ? preferredSlot
+          : film.showtimes[0] || '19:45';
+      cinemaState.modalSelectedSeat = 'C-04';
+
+      document.getElementById('filmModalPoster').innerHTML = buildFilmPosterSvg(film, 'h-48');
+      document.getElementById('filmModalGenreBadge').textContent = film.genre;
+      document.getElementById('filmModalFormatBadge').textContent = film.formatTag;
+      document.getElementById('filmModalMetaRight').textContent =
+        `${film.year} • ${film.duration} • ★ ${film.rating}`;
+      document.getElementById('filmModalTitle').textContent = film.title;
+      document.getElementById('filmModalHall').textContent = film.hall;
+      document.getElementById('filmModalPrice').textContent = formatTicketPrice(film.priceUzs);
+      document.getElementById('filmModalSynopsis').textContent = film.synopsis;
+      document.getElementById('filmModalCinematography').textContent = film.cinematography;
+
+      renderModalShowtimes(film);
+      renderSeatMatrix();
+
+      filmDetailModal.classList.remove('hidden');
+      filmDetailModal.classList.add('flex');
+    }
+
+    function renderModalShowtimes(film) {
+      const wrap = document.getElementById('modalShowtimeButtons');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+
+      film.showtimes.forEach(slot => {
+        const active = cinemaState.modalSelectedShowtime === slot;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'rounded-xl border border-marquee bg-marquee px-4 py-2 font-mono text-xs font-bold text-obsidian'
+          : 'rounded-xl border border-white/15 bg-obsidian px-4 py-2 font-mono text-xs font-semibold text-cinemaMuted hover:border-marquee/50 hover:text-cinemaCream';
+        btn.textContent = slot;
+
+        btn.addEventListener('click', () => {
+          cinemaState.modalSelectedShowtime = slot;
+          renderModalShowtimes(film);
+        });
+
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSeatMatrix() {
+      const container = document.getElementById('seatGridContainer');
+      const summary = document.getElementById('selectedSeatSummary');
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (summary) {
+        summary.textContent = `Tanlangan joy: ${cinemaState.modalSelectedSeat}`;
+      }
+
+      SEAT_ROWS.forEach(rowLetter => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'flex items-center justify-between gap-2';
+
+        const rowTag = document.createElement('span');
+        rowTag.className = 'w-5 font-mono text-xs font-bold text-marquee';
+        rowTag.textContent = rowLetter;
+        rowDiv.appendChild(rowTag);
+
+        const seatsRow = document.createElement('div');
+        seatsRow.className = 'grid flex-1 grid-cols-6 gap-1.5 sm:gap-2';
+
+        for (let num = 1; num <= SEATS_PER_ROW; num++) {
+          const seatCode = `${rowLetter}-0${num}`;
+          const isSelected = cinemaState.modalSelectedSeat === seatCode;
+          // Mark a couple of seats as reserved for realistic cinema feel
+          const isReserved = seatCode === 'A-01' || seatCode === 'D-06';
+
+          const seatBtn = document.createElement('button');
+          seatBtn.type = 'button';
+          seatBtn.disabled = isReserved;
+          seatBtn.className = isReserved
+            ? 'rounded-lg border border-white/5 bg-charcoal/40 py-1.5 font-mono text-[11px] text-cinemaMuted/30 cursor-not-allowed'
+            : isSelected
+            ? 'rounded-lg border border-marquee bg-curtain py-1.5 font-mono text-[11px] font-bold text-cinemaCream shadow-curtain transition'
+            : 'rounded-lg border border-white/15 bg-charcoal py-1.5 font-mono text-[11px] font-medium text-cinemaMuted transition hover:border-marquee hover:text-cinemaCream';
+          seatBtn.textContent = `0${num}`;
+
+          if (!isReserved) {
+            seatBtn.addEventListener('click', () => {
+              cinemaState.modalSelectedSeat = seatCode;
+              renderSeatMatrix();
+            });
+          }
+
+          seatsRow.appendChild(seatBtn);
+        }
+
+        rowDiv.appendChild(seatsRow);
+        container.appendChild(rowDiv);
+      });
+    }
+
+    function closeFilmDetailModal() {
+      filmDetailModal.classList.add('hidden');
+      filmDetailModal.classList.remove('flex');
+      cinemaState.activeModalFilmId = null;
+    }
+
+    document.getElementById('closeFilmModalBtn').addEventListener('click', closeFilmDetailModal);
+    document.getElementById('closeFilmModalFooterBtn').addEventListener('click', closeFilmDetailModal);
+    filmDetailModal.addEventListener('click', e => {
+      if (e.target === filmDetailModal) closeFilmDetailModal();
+    });
+
+    document.getElementById('modalAddTicketBtn').addEventListener('click', () => {
+      const film = FILMS.find(f => f.id === cinemaState.activeModalFilmId);
+      if (!film) return;
+      addTicketToBag(
+        film,
+        cinemaState.modalSelectedShowtime,
+        cinemaState.modalSelectedSeat,
+        1
+      );
+      closeFilmDetailModal();
+    });
+
+    // =========================================================================
+    // "CHIPTALARIM" SLIDE-OVER TICKET BAG DRAWER
+    // =========================================================================
+    const ticketBagOverlay = document.getElementById('ticketBagDrawerOverlay');
+
+    function openTicketBagDrawer() {
+      renderTicketBagDrawer();
+      ticketBagOverlay.classList.remove('hidden');
+      ticketBagOverlay.classList.add('flex');
+    }
+
+    function closeTicketBagDrawer() {
+      ticketBagOverlay.classList.add('hidden');
+      ticketBagOverlay.classList.remove('flex');
+    }
+
+    function addTicketToBag(film, showtime, seat, qty = 1) {
+      document.getElementById('bookingConfirmedBanner')?.classList.add('hidden');
+
+      const existing = cinemaState.ticketBag.find(
+        item => item.filmId === film.id && item.showtime === showtime && item.seat === seat
+      );
+
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        cinemaState.ticketBag.push({
+          id: `${film.id}-${showtime}-${seat}-${Date.now()}`,
+          filmId: film.id,
+          title: film.title,
+          hall: film.hall,
+          showtime,
+          seat,
+          unitPriceUzs: film.priceUzs,
+          quantity: qty
+        });
+      }
+
+      syncTicketBagSummaries();
+      renderTicketBagDrawer();
+      showCinemaToast(`“${film.title}” (${showtime}, ${seat}) chiptalarim paketiga qo‘shildi`);
+    }
+
+    function updateBagItemQuantity(ticketId, delta) {
+      const idx = cinemaState.ticketBag.findIndex(item => item.id === ticketId);
+      if (idx === -1) return;
+
+      cinemaState.ticketBag[idx].quantity += delta;
+      if (cinemaState.ticketBag[idx].quantity <= 0) {
+        cinemaState.ticketBag.splice(idx, 1);
+      }
+
+      syncTicketBagSummaries();
+      renderTicketBagDrawer();
+    }
+
+    function syncTicketBagSummaries() {
+      const totalCount = cinemaState.ticketBag.reduce((sum, item) => sum + item.quantity, 0);
+      const totalUzs = cinemaState.ticketBag.reduce(
+        (sum, item) => sum + item.unitPriceUzs * item.quantity,
+        0
+      );
+
+      const badge = document.getElementById('ticketBagCountBadge');
+      if (badge) badge.textContent = String(totalCount);
+
+      const secCount = document.getElementById('sectionTicketsCount');
+      if (secCount) secCount.textContent = `${totalCount} ta`;
+
+      const secTotal = document.getElementById('sectionTicketsTotal');
+      if (secTotal) secTotal.textContent = formatTicketPrice(totalUzs);
+
+      const bagCount = document.getElementById('bagTotalTicketsCount');
+      if (bagCount) bagCount.textContent = `${totalCount} ta`;
+
+      const bagTotal = document.getElementById('bagTotalAmountText');
+      if (bagTotal) bagTotal.textContent = formatTicketPrice(totalUzs);
+    }
+
+    function renderTicketBagDrawer() {
+      const container = document.getElementById('ticketBagListContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (cinemaState.ticketBag.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-white/15 bg-obsidian/70 p-8 text-center">
+            <p class="font-cinema text-xl font-bold text-cinemaCream">
+              Chiptalar paketida hozircha bo‘sh
+            </p>
+            <p class="mt-1 text-xs text-cinemaMuted">
+              Afishadagi filmlardan birini tanlab, seans va o‘rindiqni belgilang.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      cinemaState.ticketBag.forEach(ticket => {
+        const lineUzs = ticket.unitPriceUzs * ticket.quantity;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-white/10 bg-obsidian/90 p-3.5';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-mono text-[11px] font-semibold text-marquee">
+                ${escapeHtml(ticket.showtime)} • Joy: ${escapeHtml(ticket.seat)}
+              </div>
+              <h4 class="mt-0.5 text-lg font-bold text-cinemaCream">${escapeHtml(ticket.title)}</h4>
+              <p class="text-[11px] text-cinemaMuted">${escapeHtml(ticket.hall)}</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-marquee">${formatTicketPrice(lineUzs)}</span>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+            <span class="text-xs text-cinemaMuted">Chiptalar soni:</span>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-bag-dec="${ticket.id}"
+                class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-charcoal font-mono text-xs font-bold text-cinemaCream hover:border-marquee hover:text-marquee"
+              >
+                −
+              </button>
+              <span class="w-6 text-center font-mono text-xs font-bold text-cinemaCream">${ticket.quantity}</span>
+              <button
+                type="button"
+                data-bag-inc="${ticket.id}"
+                class="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-charcoal font-mono text-xs font-bold text-cinemaCream hover:border-marquee hover:text-marquee"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-bag-dec]')?.addEventListener('click', () => updateBagItemQuantity(ticket.id, -1));
+        card.querySelector('[data-bag-inc]')?.addEventListener('click', () => updateBagItemQuantity(ticket.id, 1));
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('openTicketBagBtn').addEventListener('click', openTicketBagDrawer);
+    document.getElementById('openBagFromSectionBtn').addEventListener('click', openTicketBagDrawer);
+    document.getElementById('closeTicketBagBtn').addEventListener('click', closeTicketBagDrawer);
+    ticketBagOverlay.addEventListener('click', e => {
+      if (e.target === ticketBagOverlay) closeTicketBagDrawer();
+    });
+
+    document.getElementById('clearTicketBagBtn').addEventListener('click', () => {
+      cinemaState.ticketBag = [];
+      document.getElementById('bookingConfirmedBanner')?.classList.add('hidden');
+      syncTicketBagSummaries();
+      renderTicketBagDrawer();
+      showCinemaToast('Chiptalar ro‘yxati tozalandi');
+    });
+
+    document.getElementById('confirmTicketsBookingBtn').addEventListener('click', () => {
+      const banner = document.getElementById('bookingConfirmedBanner');
+      if (!banner) return;
+
+      if (cinemaState.ticketBag.length === 0) {
+        banner.textContent = 'Bronni tasdiqlash uchun avval kamida bitta chipta tanlang.';
+        banner.classList.remove('hidden');
+        return;
+      }
+
+      const count = cinemaState.ticketBag.reduce((s, x) => s + x.quantity, 0);
+      const totalUzs = cinemaState.ticketBag.reduce((s, x) => s + x.unitPriceUzs * x.quantity, 0);
+
+      banner.innerHTML = `
+        <strong class="text-marquee">Bron tasdiqlandi!</strong><br />
+        Siz <strong>${count} ta</strong> chipta (${formatTicketPrice(totalUzs)}) rasmiylashtirdingiz. Seansdan 15 daqiqa oldin kassada kodni ko‘rsating.
+      `;
+      banner.classList.remove('hidden');
+      showCinemaToast('Chipta broningiz tasdiqlandi!');
+    });
+
+    // =========================================================================
+    // MOOD CARDS, CURRENCY TOGGLE, SEARCH & RESET
+    // =========================================================================
+    document.querySelectorAll('.mood-recommend-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filmId = btn.getAttribute('data-mood-film');
+        if (filmId) openFilmDetailModal(filmId);
+      });
+    });
+
+    function syncCurrencyButtons() {
+      document.querySelectorAll('.currency-btn').forEach(btn => {
+        const active = btn.getAttribute('data-currency') === cinemaState.currency;
+        btn.className = active
+          ? 'currency-btn rounded-lg bg-marquee px-2.5 py-1 text-obsidian transition'
+          : 'currency-btn rounded-lg px-2.5 py-1 text-cinemaMuted hover:text-cinemaCream transition';
+      });
+    }
+
+    document.querySelectorAll('.currency-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const curr = btn.getAttribute('data-currency');
+        if (curr === 'UZS' || curr === 'USD') {
+          cinemaState.currency = curr;
+          syncCurrencyButtons();
+          renderSpotlightCard();
+          renderTimeSlotsAndRecommendations();
+          renderFilmsCatalogGrid();
+          syncTicketBagSummaries();
+          renderTicketBagDrawer();
+
+          if (cinemaState.activeModalFilmId) {
+            const activeFilm = FILMS.find(f => f.id === cinemaState.activeModalFilmId);
+            if (activeFilm) {
+              document.getElementById('filmModalPrice').textContent = formatTicketPrice(activeFilm.priceUzs);
+            }
+          }
+        }
+      });
+    });
+
+    document.getElementById('filmSearchInput').addEventListener('input', e => {
+      cinemaState.searchQuery = e.target.value;
+      renderFilmsCatalogGrid();
+    });
+
+    document.getElementById('resetFilmFiltersBtn').addEventListener('click', () => {
+      cinemaState.selectedFilter = 'Hammasi';
+      cinemaState.searchQuery = '';
+      const searchEl = document.getElementById('filmSearchInput');
+      if (searchEl) searchEl.value = '';
+      renderHeroFormatPills();
+      renderCatalogFilterBar();
+      renderFilmsCatalogGrid();
+    });
+
+    document.getElementById('footerResetCinemaBtn').addEventListener('click', () => {
+      cinemaState.currency = 'UZS';
+      cinemaState.selectedFilter = 'Hammasi';
+      cinemaState.searchQuery = '';
+      cinemaState.selectedTimeSlot = '19:45';
+      cinemaState.spotlightIndex = 0;
+      cinemaState.ticketBag = [
+        {
+          id: 'seed-1',
+          filmId: 'tungi-poyezd',
+          title: 'Tungi Poyezd',
+          hall: 'Zal I • Baxmal zal',
+          showtime: '19:45',
+          seat: 'B-03',
+          unitPriceUzs: 38000,
+          quantity: 1
+        }
+      ];
+      document.getElementById('bookingConfirmedBanner')?.classList.add('hidden');
+      const searchEl = document.getElementById('filmSearchInput');
+      if (searchEl) searchEl.value = '';
+
+      syncCurrencyButtons();
+      renderHeroFormatPills();
+      renderSpotlightCard();
+      renderTimeSlotsAndRecommendations();
+      renderCatalogFilterBar();
+      renderFilmsCatalogGrid();
+      syncTicketBagSummaries();
+      renderTicketBagDrawer();
+      showCinemaToast('Kinoteatr sozlamalari tiklandi');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeFilmDetailModal();
+        closeTicketBagDrawer();
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+
+      syncCurrencyButtons();
+      renderHeroFormatPills();
+      renderSpotlightCard();
+      renderTimeSlotsAndRecommendations();
+      renderCatalogFilterBar();
+      renderFilmsCatalogGrid();
+      syncTicketBagSummaries();
+      renderTicketBagDrawer();
+    });
+  </script>
+</body>
+</html>
